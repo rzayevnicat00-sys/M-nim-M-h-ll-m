@@ -1,0 +1,286 @@
+{
+  "entities": {
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Trusted administrator record for RBAC verification",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["MODERATOR", "TERRITORY_ADMIN", "SUPER_ADMIN"] },
+        "territory": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII neighborhood profile for a resident",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "city": { "type": "string" },
+        "district": { "type": "string" },
+        "settlement": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "role": { "type": "string", "enum": ["RESIDENT", "MODERATOR", "AGENCY_REP", "TERRITORY_ADMIN", "SUPER_ADMIN"] },
+        "verifiedStatus": { "type": "string", "enum": ["UNVERIFIED", "PHONE_VERIFIED", "ID_VERIFIED", "AGENCY_VERIFIED"] },
+        "trustScore": { "type": "integer" },
+        "preferredLanguage": { "type": "string", "enum": ["az", "ru", "en"] },
+        "darkMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "username", "city", "district", "neighborhood", "role", "verifiedStatus", "trustScore", "preferredLanguage", "darkMode", "createdAt", "updatedAt"]
+    },
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Isolated PII and notification channel settings for a resident",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "streetAddress": { "type": "string" },
+        "pushEnabled": { "type": "boolean" },
+        "smsEnabled": { "type": "boolean" },
+        "emailNotifEnabled": { "type": "boolean" },
+        "inAppEnabled": { "type": "boolean" },
+        "locationPrecision": { "type": "string", "enum": ["EXACT", "APPROXIMATE"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "pushEnabled", "smsEnabled", "emailNotifEnabled", "inAppEnabled", "locationPrecision", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "In-app and channel-dispatched notification item",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["REPORT_STATUS", "COMMENT", "MESSAGE", "NEIGHBORHOOD_ALERT", "OFFICIAL", "EVENT", "SECURITY"] },
+        "channel": { "type": "string", "enum": ["IN_APP", "PUSH", "SMS", "EMAIL"] },
+        "read": { "type": "boolean" },
+        "targetRoute": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "category", "channel", "read", "createdAt"]
+    },
+    "CivicReport": {
+      "title": "CivicReport",
+      "description": "Public or resident-owned neighborhood infrastructure issue report",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "anonymous": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["ROAD", "LIGHTING", "WATER", "ELECTRICITY", "GAS", "INTERNET", "WASTE", "SEWAGE", "TRANSIT", "PARKS", "HAZARD", "OTHER"] },
+        "urgency": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "status": { "type": "string", "enum": ["NEW", "ACCEPTED", "INVESTIGATING", "ROUTED", "IN_PROGRESS", "RESOLVED", "REJECTED"] },
+        "city": { "type": "string" },
+        "district": { "type": "string" },
+        "settlement": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "streetAddress": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "approximateLocation": { "type": "boolean" },
+        "assignedAgencyId": { "type": "string" },
+        "assignedAgencyName": { "type": "string" },
+        "upvotesCount": { "type": "integer" },
+        "duplicateCount": { "type": "integer" },
+        "mergedIntoReportId": { "type": "string" },
+        "resolutionConfirmedByAuthor": { "type": "boolean" },
+        "photoUri": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorDisplayName", "anonymous", "visibility", "title", "description", "category", "urgency", "status", "city", "district", "neighborhood", "latitude", "longitude", "approximateLocation", "assignedAgencyId", "assignedAgencyName", "upvotesCount", "duplicateCount", "resolutionConfirmedByAuthor", "createdAt", "updatedAt"]
+    },
+    "ReportHistoryItem": {
+      "title": "ReportHistoryItem",
+      "description": "Audit trail entry for a civic report status transition",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string" },
+        "userId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "fromStatus": { "type": "string" },
+        "toStatus": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportId", "userId", "actorName", "visibility", "fromStatus", "toStatus", "note", "createdAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Multi-tier community social post (news, poll, lost & found, event, help)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "type": { "type": "string", "enum": ["TEXT", "PHOTO", "POLL", "ANNOUNCEMENT", "INFO", "LOST_FOUND", "NEWS", "EVENT", "HELP"] },
+        "scope": { "type": "string", "enum": ["NEIGHBORHOOD", "SETTLEMENT", "DISTRICT", "CITY", "COUNTRY"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "NEIGHBORHOOD"] },
+        "city": { "type": "string" },
+        "district": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "lostFoundKind": { "type": "string", "enum": ["LOST", "FOUND"] },
+        "eventDateText": { "type": "string" },
+        "pollOptionA": { "type": "string" },
+        "pollOptionB": { "type": "string" },
+        "pollVotesA": { "type": "integer" },
+        "pollVotesB": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "authorRole", "type", "scope", "visibility", "city", "district", "neighborhood", "title", "body", "pollVotesA", "pollVotesB", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment on a community post",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "NEIGHBORHOOD"] },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "userId", "authorName", "visibility", "text", "createdAt"]
+    },
+    "ChatChannel": {
+      "title": "ChatChannel",
+      "description": "Neighborhood, territory, group, direct, or official agency messaging channel",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "channelType": { "type": "string", "enum": ["NEIGHBORHOOD", "TERRITORY", "GROUP", "DIRECT", "AGENCY"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "city": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "lastMessageText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "channelType", "visibility", "city", "neighborhood", "createdBy", "memberUids", "lastMessageText", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message within a messaging channel with denormalized visibility and memberUids",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "memberUids": { "type": "array" },
+        "text": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "edited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "senderId", "senderName", "visibility", "memberUids", "text", "edited", "createdAt", "updatedAt"]
+    },
+    "OfficialAgency": {
+      "title": "OfficialAgency",
+      "description": "Verified municipal, utility, or state agency profile",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "category": { "type": "string" },
+        "coverageAreas": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "integrationMode": { "type": "string", "enum": ["INTERNAL_ROUTING", "OFFICIAL_API_ACTIVE"] },
+        "responseRatePercent": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "visibility", "category", "coverageAreas", "contactPhone", "contactEmail", "verified", "integrationMode", "responseRatePercent", "updatedAt"]
+    },
+    "AuditLogEntry": {
+      "title": "AuditLogEntry",
+      "description": "Immutable security and moderation audit log entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "action": { "type": "string" },
+        "targetPath": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "actorName", "action", "targetPath", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Trusted admin role assignments"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII resident profile documents"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateUserInfo" },
+      "description": "Owner-isolated PII and notification preferences"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Per-user notification inbox"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/CivicReport" },
+      "description": "Civic neighborhood issue reports"
+    },
+    "/reports/{reportId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/ReportHistoryItem" },
+      "description": "Civic report status transition history"
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Community feed posts, events, polls, and lost & found listings"
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on community posts"
+    },
+    "/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/ChatChannel" },
+      "description": "Messaging channels"
+    },
+    "/channels/{channelId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside messaging channels"
+    },
+    "/agencies/{agencyId}": {
+      "schema": { "$ref": "#/entities/OfficialAgency" },
+      "description": "Official municipal and utility agency profiles"
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogEntry" },
+      "description": "Immutable security and action audit log"
+    }
+  }
+}

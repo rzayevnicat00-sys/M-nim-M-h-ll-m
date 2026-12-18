@@ -1,0 +1,6 @@
+{
+  "name": "Mənim Məhəlləm",
+  "description": "Azərbaycanın bütün ərazilərini birləşdirən rəqəmsal icma, ictimai müraciət və ağıllı məhəllə platforması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
